@@ -54,44 +54,8 @@ body {
 }
 
 /* ==========================================================================
-   포스터 외부 상단 컨트롤 (원본 포스터 바깥 여백에만 위치)
+   포스터 외부 뷰 모드 컨트롤 (원본 포스터 바깥 여백에만 위치)
    ========================================================================== */
-.floating-metaverse-btn {
-  position: fixed;
-  top: 16px;
-  left: 18px;
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--poster-terracotta);
-  color: #FCFBF7;
-  font-family: var(--font-tight);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-}
-
-.floating-metaverse-btn:hover {
-  background: var(--poster-crimson);
-  transform: translateY(-1.5px);
-  box-shadow: 0 10px 26px rgba(201, 93, 73, 0.42);
-}
-
-.live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #FAFAE0;
-  box-shadow: 0 0 0 3px rgba(250, 250, 224, 0.28);
-}
-
 .viewport-controls {
   position: fixed;
   top: 16px;
@@ -170,6 +134,111 @@ body {
   height: 100%;
   object-fit: fill;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   포스터 우측 상단 빈 공간 — 별 모양 메타버스 입장 버튼 (Pretendard 적용)
+   ========================================================================== */
+.poster-star-link {
+  position: absolute;
+  top: 2.35%;
+  right: 4.3%;
+  width: 20.6%;
+  aspect-ratio: 224 / 212;
+  container-type: inline-size;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transform: rotate(6deg);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  filter: drop-shadow(0 6px 14px rgba(25, 31, 40, 0.10));
+}
+
+.poster-star-link:hover {
+  transform: rotate(0deg) scale(1.07);
+  filter: drop-shadow(0 10px 22px rgba(201, 93, 73, 0.24));
+}
+
+.poster-star-link:active {
+  transform: rotate(0deg) scale(0.97);
+}
+
+.poster-star-link:focus-visible {
+  outline: 2px dashed var(--poster-blue);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.star-link-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.star-mini-sparkle {
+  transform-origin: 192px 34px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.poster-star-link:hover .star-mini-sparkle {
+  transform: rotate(22deg) scale(1.18);
+}
+
+.star-link-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  text-align: center;
+  /* 5각 별 중심 무게중심(y≈54%)에 정확히 정렬 */
+  transform: translate(-1.5%, 6.5%);
+  font-family: var(--font-tight);
+}
+
+.star-kicker {
+  font-family: var(--font-tight);
+  font-size: 6.6cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--poster-brick);
+  line-height: 1;
+}
+
+.star-main-txt {
+  font-family: var(--font-tight);
+  font-size: 10.6cqw;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  color: #191F28;
+  line-height: 1.05;
+}
+
+.star-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--poster-terracotta);
+  color: #FCFBF7;
+  border: 1.2px solid #1E1916;
+  border-radius: 999px;
+  padding: 2.1cqw 5.6cqw 1.9cqw;
+  font-family: var(--font-tight);
+  font-size: 7.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  transition: background 0.18s ease;
+}
+
+.poster-star-link:hover .star-cta-pill {
+  background: var(--poster-blue);
 }
 
 /* ==========================================================================
@@ -303,15 +372,13 @@ body {
   font-family: var(--font-tight);
 }
 
-/* 초기 빈 화면 중앙 안내 문구 + 메타버스 입장 버튼 */
+/* 초기 빈 화면 중앙 안내 문구 (포스터 상단 문구 서체 EF_watermelonSalad 적용) */
 .empty-guide {
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3.4cqh;
   text-align: center;
   padding: 0 4cqw;
 }
@@ -326,37 +393,8 @@ body {
   font-weight: normal;
   letter-spacing: -0.02em;
   color: #231F20;
-  opacity: 0.8;
+  opacity: 0.78;
   line-height: 1.35;
-}
-
-.empty-metaverse-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7cqw;
-  padding: 1.6cqh 2.6cqw;
-  border-radius: 999px;
-  background: var(--poster-terracotta);
-  color: #FCFBF7;
-  border: 1.5px solid #1E1916;
-  box-shadow: 0.3cqw 0.55cqh 0 #1E1916;
-  font-family: var(--font-tight);
-  font-size: 1.95cqw;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.empty-metaverse-btn:hover {
-  background: var(--poster-blue);
-  transform: translate(-0.12cqw, -0.25cqh);
-  box-shadow: 0.42cqw 0.8cqh 0 #1E1916;
-}
-
-.empty-metaverse-btn:active {
-  transform: translate(0.15cqw, 0.25cqh);
-  box-shadow: 0.12cqw 0.2cqh 0 #1E1916;
 }
 
 .folder-panel {
@@ -1060,18 +1098,12 @@ body {
 }
 
 @media (max-width: 640px) {
-  .floating-metaverse-btn {
-    top: 10px;
-    left: 10px;
-    font-size: 11px;
-    padding: 7px 11px;
-  }
   .viewport-controls {
     top: 10px;
     right: 10px;
   }
   .stage-wrapper {
-    padding: 54px 8px 24px;
+    padding: 48px 8px 24px;
   }
   .poster-canvas {
     width: 96vw;

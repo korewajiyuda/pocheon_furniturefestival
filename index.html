@@ -8,17 +8,6 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- 포스터 바깥 좌측 상단 메타버스 바로가기 (어떤 폴더를 보고 있어도 즉시 입장 가능) -->
-  <a
-    href="https://pocheon-festival.ai.studio/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="floating-metaverse-btn"
-  >
-    <span class="live-dot" aria-hidden="true"></span>
-    메타버스 포천 가구 축제로 입장하기 ↗
-  </a>
-
   <!-- 포스터 바깥 우측 상단 뷰 모드 스위치 -->
   <div class="viewport-controls" aria-label="화면 보기 설정">
     <button type="button" class="ctrl-btn is-active" data-view="comfortable" title="글씨까지 선명하게 크게 보기">크게 보기</button>
@@ -34,6 +23,48 @@
         class="poster-bg"
         draggable="false"
       />
+
+      <!-- 포스터 우측 상단 빈 공간 — 별 모양 메타버스 입장 링크 버튼 -->
+      <a
+        href="https://pocheon-festival.ai.studio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="poster-star-link"
+        aria-label="메타버스 포천 가구 축제로 입장하기 (새 창)"
+      >
+        <svg viewBox="0 0 224 212" class="star-link-svg" aria-hidden="true">
+          <!-- 테라코타 입체 오프셋 그림자 별 -->
+          <path
+            transform="translate(5, 6)"
+            d="M 102.92 21.69 Q 110.00 12.00 117.08 21.69 L 140.54 53.77 Q 146.44 61.84 155.94 64.96 L 193.70 77.36 Q 205.11 81.10 198.08 90.83 L 174.82 123.05 Q 168.97 131.16 168.94 141.16 L 168.81 180.90 Q 168.78 192.90 157.35 189.23 L 119.52 177.06 Q 110.00 174.00 100.48 177.06 L 62.65 189.23 Q 51.22 192.90 51.19 180.90 L 51.06 141.16 Q 51.03 131.16 45.18 123.05 L 21.92 90.83 Q 14.89 81.10 26.30 77.36 L 64.06 64.96 Q 73.56 61.84 79.46 53.77 Z"
+            fill="#C95D49"
+            stroke="#1E1916"
+            stroke-width="2.2"
+          />
+          <!-- 포스터 크림 옐로우 메인 별 -->
+          <path
+            class="star-main-body"
+            d="M 102.92 21.69 Q 110.00 12.00 117.08 21.69 L 140.54 53.77 Q 146.44 61.84 155.94 64.96 L 193.70 77.36 Q 205.11 81.10 198.08 90.83 L 174.82 123.05 Q 168.97 131.16 168.94 141.16 L 168.81 180.90 Q 168.78 192.90 157.35 189.23 L 119.52 177.06 Q 110.00 174.00 100.48 177.06 L 62.65 189.23 Q 51.22 192.90 51.19 180.90 L 51.06 141.16 Q 51.03 131.16 45.18 123.05 L 21.92 90.83 Q 14.89 81.10 26.30 77.36 L 64.06 64.96 Q 73.56 61.84 79.46 53.77 Z"
+            fill="#FAFAE0"
+            stroke="#1E1916"
+            stroke-width="2.4"
+          />
+          <!-- 우측 상단 포인트 미니 별 -->
+          <path
+            class="star-mini-sparkle"
+            d="M 190.94 19.93 Q 192.00 18.00 193.06 19.93 L 196.13 25.54 Q 197.00 27.12 198.76 27.46 L 205.06 28.65 Q 207.22 29.06 205.71 30.66 L 201.32 35.32 Q 200.08 36.63 200.31 38.41 L 201.13 44.76 Q 201.40 46.94 199.42 46.00 L 193.63 43.27 Q 192.00 42.50 190.37 43.27 L 184.58 46.00 Q 182.60 46.94 182.87 44.76 L 183.69 38.41 Q 183.92 36.63 182.68 35.32 L 178.29 30.66 Q 176.78 29.06 178.94 28.65 L 185.24 27.46 Q 187.00 27.12 187.87 25.54 Z"
+            fill="#325EA7"
+            stroke="#1E1916"
+            stroke-width="1.8"
+          />
+        </svg>
+
+        <span class="star-link-label">
+          <small class="star-kicker">3D 온라인 공간</small>
+          <strong class="star-main-txt">메타버스 축제</strong>
+          <span class="star-cta-pill">입장하기 ↗</span>
+        </span>
+      </a>
 
       <!-- 좌측 3개 폴더 클릭 영역 (장소 / 체험 / 예약) -->
       <button
@@ -80,17 +111,9 @@
       <!-- 우측 빈칸 콘텐츠 영역 (자간 좁힌 프리텐다드 + 고가독성 심플 UI) -->
       <div class="content-stage" id="contentStage" aria-live="polite">
 
-        <!-- 초기 빈 화면 안내 문구 + 메타버스 입장 버튼 -->
+        <!-- 초기 빈 화면 안내 문구 -->
         <div class="empty-guide" id="emptyGuide">
           <p class="empty-guide-text">폴더를 클릭하여 해당 내용을 확인해보세요</p>
-          <a
-            href="https://pocheon-festival.ai.studio/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="empty-metaverse-btn"
-          >
-            메타버스 포천 가구 축제로 입장하기 <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
         <!-- ================================================================
