@@ -69,6 +69,11 @@
       <!-- 우측 빈칸 콘텐츠 영역 (자간 좁힌 프리텐다드 + 고가독성 심플 UI) -->
       <div class="content-stage" id="contentStage" aria-live="polite">
 
+        <!-- 초기 빈 화면 안내 문구 (포스터 상단 서브타이틀 서체 EF_watermelonSalad 적용) -->
+        <div class="empty-guide" id="emptyGuide">
+          <p class="empty-guide-text">폴더를 클릭하여 해당 내용을 확인해보세요</p>
+        </div>
+
         <!-- ================================================================
              1. 장소 폴더 패널 (단일 이미지 + 하단 핵심 요약 + 대형 길찾기 탭 2종)
              ================================================================ -->
@@ -96,7 +101,7 @@
             <!-- 우측: 큼직한 네이버지도 / 카카오맵 길찾기 탭 -->
             <div class="map-tabs-col">
               <a
-                href="https://map.naver.com/p/search/%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+                href="https://map.naver.com/p/directions/-/14159916.5939794,4563616.3101232,%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5,,PLACE_POI/-/transit"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="map-big-tab is-naver"
@@ -107,12 +112,12 @@
                 </div>
                 <div class="map-tab-copy">
                   <strong>네이버지도 길찾기</strong>
-                  <span>대중교통 · 자동차 최적 경로 안내</span>
+                  <span>도착지 '포천종합운동장' 바로 연결</span>
                 </div>
               </a>
 
               <a
-                href="https://map.kakao.com/link/search/%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+                href="https://map.kakao.com/link/to/%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5,37.888002,127.200695"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="map-big-tab is-kakao"
@@ -127,7 +132,7 @@
                 </div>
                 <div class="map-tab-copy">
                   <strong>카카오맵 길찾기</strong>
-                  <span>주변 정류장 · 무료 주차장 위치 보기</span>
+                  <span>도착지 '포천종합운동장' 바로 연결</span>
                 </div>
               </a>
             </div>

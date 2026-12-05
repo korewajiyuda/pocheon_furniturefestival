@@ -3,6 +3,7 @@
   const posterCursor = document.getElementById('posterCursor');
   const folderButtons = Array.from(document.querySelectorAll('.folder-trigger'));
   const panels = Array.from(document.querySelectorAll('.folder-panel'));
+  const emptyGuide = document.getElementById('emptyGuide');
   const viewButtons = Array.from(document.querySelectorAll('.ctrl-btn'));
 
   // 체험 탭 요소
@@ -58,6 +59,10 @@
   }
 
   function showPanel(folderKey) {
+    if (emptyGuide) {
+      emptyGuide.hidden = true;
+    }
+
     panels.forEach((panel) => {
       const isMatch = panel.dataset.panel === folderKey;
       panel.hidden = !isMatch;
@@ -102,6 +107,9 @@
     panels.forEach((panel) => {
       panel.hidden = true;
     });
+    if (emptyGuide) {
+      emptyGuide.hidden = false;
+    }
     folderButtons.forEach((btn) => {
       btn.classList.remove('is-selected');
       btn.setAttribute('aria-expanded', 'false');
