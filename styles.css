@@ -54,8 +54,44 @@ body {
 }
 
 /* ==========================================================================
-   포스터 외부 뷰 모드 컨트롤 (원본 포스터 바깥 여백에만 위치)
+   포스터 외부 상단 컨트롤 (원본 포스터 바깥 여백에만 위치)
    ========================================================================== */
+.floating-metaverse-btn {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--poster-terracotta);
+  color: #FCFBF7;
+  font-family: var(--font-tight);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.floating-metaverse-btn:hover {
+  background: var(--poster-crimson);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 26px rgba(201, 93, 73, 0.42);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FAFAE0;
+  box-shadow: 0 0 0 3px rgba(250, 250, 224, 0.28);
+}
+
 .viewport-controls {
   position: fixed;
   top: 16px;
@@ -267,13 +303,15 @@ body {
   font-family: var(--font-tight);
 }
 
-/* 초기 빈 화면 중앙 안내 문구 (포스터 상단 문구 서체 EF_watermelonSalad 적용) */
+/* 초기 빈 화면 중앙 안내 문구 + 메타버스 입장 버튼 */
 .empty-guide {
   width: 100%;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 3.4cqh;
   text-align: center;
   padding: 0 4cqw;
 }
@@ -288,8 +326,37 @@ body {
   font-weight: normal;
   letter-spacing: -0.02em;
   color: #231F20;
-  opacity: 0.78;
+  opacity: 0.8;
   line-height: 1.35;
+}
+
+.empty-metaverse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 1.6cqh 2.6cqw;
+  border-radius: 999px;
+  background: var(--poster-terracotta);
+  color: #FCFBF7;
+  border: 1.5px solid #1E1916;
+  box-shadow: 0.3cqw 0.55cqh 0 #1E1916;
+  font-family: var(--font-tight);
+  font-size: 1.95cqw;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.empty-metaverse-btn:hover {
+  background: var(--poster-blue);
+  transform: translate(-0.12cqw, -0.25cqh);
+  box-shadow: 0.42cqw 0.8cqh 0 #1E1916;
+}
+
+.empty-metaverse-btn:active {
+  transform: translate(0.15cqw, 0.25cqh);
+  box-shadow: 0.12cqw 0.2cqh 0 #1E1916;
 }
 
 .folder-panel {
@@ -993,12 +1060,18 @@ body {
 }
 
 @media (max-width: 640px) {
+  .floating-metaverse-btn {
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+    padding: 7px 11px;
+  }
   .viewport-controls {
     top: 10px;
     right: 10px;
   }
   .stage-wrapper {
-    padding: 48px 8px 24px;
+    padding: 54px 8px 24px;
   }
   .poster-canvas {
     width: 96vw;

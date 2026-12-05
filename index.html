@@ -8,6 +8,17 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- 포스터 바깥 좌측 상단 메타버스 바로가기 (어떤 폴더를 보고 있어도 즉시 입장 가능) -->
+  <a
+    href="https://pocheon-festival.ai.studio/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-metaverse-btn"
+  >
+    <span class="live-dot" aria-hidden="true"></span>
+    메타버스 포천 가구 축제로 입장하기 ↗
+  </a>
+
   <!-- 포스터 바깥 우측 상단 뷰 모드 스위치 -->
   <div class="viewport-controls" aria-label="화면 보기 설정">
     <button type="button" class="ctrl-btn is-active" data-view="comfortable" title="글씨까지 선명하게 크게 보기">크게 보기</button>
@@ -69,9 +80,17 @@
       <!-- 우측 빈칸 콘텐츠 영역 (자간 좁힌 프리텐다드 + 고가독성 심플 UI) -->
       <div class="content-stage" id="contentStage" aria-live="polite">
 
-        <!-- 초기 빈 화면 안내 문구 (포스터 상단 서브타이틀 서체 EF_watermelonSalad 적용) -->
+        <!-- 초기 빈 화면 안내 문구 + 메타버스 입장 버튼 -->
         <div class="empty-guide" id="emptyGuide">
           <p class="empty-guide-text">폴더를 클릭하여 해당 내용을 확인해보세요</p>
+          <a
+            href="https://pocheon-festival.ai.studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="empty-metaverse-btn"
+          >
+            메타버스 포천 가구 축제로 입장하기 <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <!-- ================================================================
