@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포천 가구 문화 축제 — 인터랙티브 포스터</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 포스터 바깥 우측 상단 뷰 모드 스위치 -->
+  <div class="viewport-controls" aria-label="화면 보기 설정">
+    <button type="button" class="ctrl-btn is-active" data-view="comfortable" title="글씨까지 선명하게 크게 보기">크게 보기</button>
+    <button type="button" class="ctrl-btn" data-view="fit" title="포스터 전체를 한 화면에 맞춤">한 화면 맞춤</button>
+  </div>
+
+  <main class="stage-wrapper" id="stageWrapper" data-view="comfortable">
+    <article class="poster-canvas" id="posterCanvas" aria-label="포천 가구 문화 축제 인터랙티브 포스터">
+      <!-- 사용자 원본 포스터 (픽셀·폰트·색감 100% 무수정 원본) -->
+      <img
+        src="./assets/poster-base.jpg"
+        alt="2027.10.16(토) - 10.17(일) 포천 가구 문화 축제 — 가구싶은 축제, 갖구싶은 가구!"
+        class="poster-bg"
+        draggable="false"
+      />
+
+      <!-- 좌측 3개 폴더 클릭 영역 (장소 / 체험 / 예약) -->
+      <button
+        type="button"
+        class="folder-trigger folder-place"
+        data-folder="place"
+        aria-label="장소 폴더 열기"
+        aria-expanded="false"
+        aria-controls="panel-place"
+      ></button>
+
+      <button
+        type="button"
+        class="folder-trigger folder-program"
+        data-folder="program"
+        aria-label="체험 폴더 열기"
+        aria-expanded="false"
+        aria-controls="panel-program"
+      ></button>
+
+      <button
+        type="button"
+        class="folder-trigger folder-booking"
+        data-folder="booking"
+        aria-label="예약 폴더 열기"
+        aria-expanded="false"
+        aria-controls="panel-booking"
+      ></button>
+
+      <!-- 포스터 그래픽 마우스 커서 -->
+      <div class="poster-cursor" id="posterCursor" aria-hidden="true">
+        <span class="cursor-ripple" id="cursorRipple"></span>
+        <svg viewBox="0 0 36 48" class="cursor-svg">
+          <path
+            d="M 3 2 L 3 41 L 11.8 31.5 L 18.2 45.2 L 24.6 42.3 L 18.2 28.5 L 33 28.5 Z"
+            fill="#FCFBF7"
+            stroke="#050400"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- 우측 빈칸 콘텐츠 영역 (자간 좁힌 프리텐다드 + 고가독성 심플 UI) -->
+      <div class="content-stage" id="contentStage" aria-live="polite">
+
+        <!-- ================================================================
+             1. 장소 폴더 패널 (단일 이미지 + 하단 핵심 요약 + 대형 길찾기 탭 2종)
+             ================================================================ -->
+        <section class="folder-panel panel-place" id="panel-place" data-panel="place" hidden>
+          <header class="panel-top">
+            <div class="heading-wrap">
+              <h2 class="big-title">오시는 길</h2>
+              <span class="heading-meta"><strong>포천종합운동장</strong> · 경기 포천시 군내면 호국로 1518</span>
+            </div>
+          </header>
+
+          <div class="place-layout">
+            <!-- 좌측: 현장 이미지 + 이미지 바로 아래 핵심 요약 -->
+            <div class="venue-main">
+              <div class="venue-photo-wrap">
+                <img src="./assets/pocheon-stadium.jpg" alt="포천종합운동장 전경" draggable="false" />
+                <span class="photo-chip">야외 잔디광장 · 우천 시 실내체육관 연계</span>
+              </div>
+              <div class="venue-caption-box">
+                <p class="venue-line-primary">포천IC 자차 5분 · 운동장 내 대형 무료 주차장 개방</p>
+                <p class="venue-line-sub">버스 3006 · 1386 · 72 · 138 · 77번 &nbsp;|&nbsp; 포천아이파크 정류장 도보 4분</p>
+              </div>
+            </div>
+
+            <!-- 우측: 큼직한 네이버지도 / 카카오맵 길찾기 탭 -->
+            <div class="map-tabs-col">
+              <a
+                href="https://map.naver.com/p/search/%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-big-tab is-naver"
+              >
+                <div class="map-tab-head">
+                  <span class="brand-mark mark-naver">N</span>
+                  <span class="go-arrow">↗</span>
+                </div>
+                <div class="map-tab-copy">
+                  <strong>네이버지도 길찾기</strong>
+                  <span>대중교통 · 자동차 최적 경로 안내</span>
+                </div>
+              </a>
+
+              <a
+                href="https://map.kakao.com/link/search/%ED%8F%AC%EC%B2%9C%EC%A2%85%ED%95%A9%EC%9A%B4%EB%8F%99%EC%9E%A5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-big-tab is-kakao"
+              >
+                <div class="map-tab-head">
+                  <span class="brand-mark mark-kakao">
+                    <svg viewBox="0 0 18 18" aria-hidden="true">
+                      <path d="M9 1.6C5.4 1.6 2.5 4.2 2.5 7.4c0 2.1 1.3 3.9 3.2 4.9l-.8 2.9 3.3-2.1c.3 0 .5.1.8.1 3.6 0 6.5-2.6 6.5-5.8S12.6 1.6 9 1.6z" fill="#191919"/>
+                    </svg>
+                  </span>
+                  <span class="go-arrow">↗</span>
+                </div>
+                <div class="map-tab-copy">
+                  <strong>카카오맵 길찾기</strong>
+                  <span>주변 정류장 · 무료 주차장 위치 보기</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. 체험 폴더 패널 (실사풍 현장 목업 프리뷰 + 큼직한 프로그램 리스트)
+             ================================================================ -->
+        <section class="folder-panel panel-program" id="panel-program" data-panel="program" hidden>
+          <header class="panel-top">
+            <div class="heading-wrap">
+              <h2 class="big-title">프로그램 안내</h2>
+            </div>
+
+            <div class="cat-tabs" role="tablist" aria-label="프로그램 카테고리">
+              <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="exp">체험</button>
+              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="exh">전시</button>
+              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="mkt">마켓</button>
+              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cnv">편의</button>
+            </div>
+          </header>
+
+          <!-- [1] 체험 탭 -->
+          <div class="program-split" data-cat-panel="exp">
+            <div class="mockup-frame">
+              <div class="mockup-window-bar">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-label">현장 목업 · 체험존</span>
+              </div>
+              <div class="mockup-img-box">
+                <img src="./assets/mockup-exp.jpg" alt="우리 가족 가구공방 현장 목업" draggable="false" />
+              </div>
+            </div>
+
+            <ul class="prog-list">
+              <li class="prog-item is-featured">
+                <div class="prog-title-row">
+                  <h3>우리 가족 가구공방</h3>
+                  <span class="pill-tag is-red">대표 체험</span>
+                </div>
+                <p>스툴·책꽂이·화분·열쇠집을 가족이 직접 조립하고 꾸미는 목공 체험</p>
+              </li>
+              <li class="prog-item">
+                <div class="prog-title-row">
+                  <h3>우리 가족 반지 만들기</h3>
+                </div>
+                <p>자투리 원목을 다듬어 세상에 하나뿐인 가족 우드링 제작</p>
+              </li>
+              <li class="prog-item">
+                <div class="prog-title-row">
+                  <h3>우리 가족 소원 조명</h3>
+                </div>
+                <p>따뜻한 집 모양 무드등을 만들고 저녁 야간 점등식 함께 참여</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- [2] 전시 탭 -->
+          <div class="program-split" data-cat-panel="exh" hidden>
+            <div class="mockup-frame">
+              <div class="mockup-window-bar">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-label">현장 목업 · 전시존</span>
+              </div>
+              <div class="mockup-img-box">
+                <img src="./assets/mockup-exh.jpg" alt="포천 가구 쇼룸 및 리폼 전시 목업" draggable="false" />
+              </div>
+            </div>
+
+            <ul class="prog-list is-two">
+              <li class="prog-item is-featured">
+                <div class="prog-title-row">
+                  <h3>포천 가구 쇼룸</h3>
+                  <span class="pill-tag is-blue">오늘의집 연계</span>
+                </div>
+                <p>포천 브랜드 가구로 꾸민 야외 쇼룸을 직접 체험하고, 마음에 드는 가구는 QR코드로 현장에서 바로 온라인 구매</p>
+              </li>
+              <li class="prog-item">
+                <div class="prog-title-row">
+                  <h3>가구 리폼 전시</h3>
+                  <span class="pill-tag is-dark">사연 공모작</span>
+                </div>
+                <p>이웃의 오랜 추억이 담긴 낡은 가구가 가구 장인의 손길로 새롭게 태어난 비포 &amp; 애프터 전시</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- [3] 마켓 탭 -->
+          <div class="program-split" data-cat-panel="mkt" hidden>
+            <div class="mockup-frame">
+              <div class="mockup-window-bar">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-label">현장 목업 · 마켓존</span>
+              </div>
+              <div class="mockup-img-box">
+                <img src="./assets/mockup-mkt.jpg" alt="리빙 오브제 마켓 및 가족 플리마켓 목업" draggable="false" />
+              </div>
+            </div>
+
+            <ul class="prog-list is-two">
+              <li class="prog-item is-featured">
+                <div class="prog-title-row">
+                  <h3>우리 아이 첫 가게</h3>
+                  <span class="pill-tag is-red">가족 플리마켓</span>
+                </div>
+                <p>어린이가 직접 일일 상점 주인이 되어 장난감·도서·생활용품을 나누고 판매하는 참여형 마켓</p>
+              </li>
+              <li class="prog-item">
+                <div class="prog-title-row">
+                  <h3>리빙 오브제 마켓</h3>
+                  <span class="pill-tag is-blue">로컬 공방</span>
+                </div>
+                <p>포천 지역 목공방과 가구 브랜드가 선보이는 원목 트레이·조명·감성 인테리어 소품 마켓</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- [4] 편의 탭 -->
+          <div class="program-split" data-cat-panel="cnv" hidden>
+            <div class="mockup-frame">
+              <div class="mockup-window-bar">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-label">현장 목업 · 휴식·푸드존</span>
+              </div>
+              <div class="mockup-img-box">
+                <img src="./assets/mockup-cnv.jpg" alt="가족 휴식 라운지 및 먹거리 부스 목업" draggable="false" />
+              </div>
+            </div>
+
+            <ul class="prog-list is-two">
+              <li class="prog-item is-featured">
+                <div class="prog-title-row">
+                  <h3>가족 휴식 라운지</h3>
+                  <span class="pill-tag is-blue">힐링 쉼터</span>
+                </div>
+                <p>포천 가구 브랜드의 소파와 테이블, 그늘 파라솔 아래서 온 가족이 편안하게 쉬어가는 야외 라운지</p>
+              </li>
+              <li class="prog-item">
+                <div class="prog-title-row">
+                  <h3>먹거리 부스</h3>
+                  <span class="pill-tag is-red">로컬 푸드</span>
+                </div>
+                <p>포천 특산물 간식부터 아이들이 좋아하는 가구 모양 디저트·음료까지 든든하게 즐기는 푸드존</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. 예약 폴더 패널 (실제 전시 스타일 '네이버 예약' UI)
+             ================================================================ -->
+        <section class="folder-panel panel-booking" id="panel-booking" data-panel="booking" hidden>
+          <header class="panel-top">
+            <div class="heading-wrap">
+              <h2 class="big-title">사전 예약 안내</h2>
+              <span class="naver-open-pill"><b>N</b> 9.25(토) 오픈 · 사전예약 70% / 현장접수 30%</span>
+            </div>
+
+            <div class="date-switch" role="group" aria-label="예약 날짜 선택">
+              <button type="button" class="date-btn is-active" data-date="10.16(토)">10.16 (토)</button>
+              <button type="button" class="date-btn" data-date="10.17(일)">10.17 (일)</button>
+            </div>
+          </header>
+
+          <div class="naver-booking-box">
+            <!-- 좌측: 체험 권종/품목 선택 -->
+            <div class="nb-items" role="listbox" aria-label="체험 품목 선택">
+              <button type="button" class="nb-item is-selected" data-item="stool" data-name="원목 스툴" data-type="50">
+                <span class="nb-radio"></span>
+                <div class="nb-item-info">
+                  <strong>원목 스툴 만들기</strong>
+                  <span>50분 소요 · 회차당 8팀</span>
+                </div>
+              </button>
+
+              <button type="button" class="nb-item" data-item="shelf" data-name="미니 책꽂이" data-type="50">
+                <span class="nb-radio"></span>
+                <div class="nb-item-info">
+                  <strong>미니 책꽂이 만들기</strong>
+                  <span>50분 소요 · 회차당 8팀</span>
+                </div>
+              </button>
+
+              <button type="button" class="nb-item" data-item="planter" data-name="플랜테리어 화분" data-type="25">
+                <span class="nb-radio"></span>
+                <div class="nb-item-info">
+                  <strong>플랜테리어 화분</strong>
+                  <span>25분 소요 · 회차당 6팀</span>
+                </div>
+              </button>
+
+              <button type="button" class="nb-item" data-item="keyhouse" data-name="우드 열쇠집" data-type="25">
+                <span class="nb-radio"></span>
+                <div class="nb-item-info">
+                  <strong>우드 열쇠집</strong>
+                  <span>25분 소요 · 회차당 6팀</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- 우측: 회차 시간 선택 + 네이버 예약 액션 바 -->
+            <div class="nb-slots-pane">
+              <div class="nb-slots-header">
+                <span class="nb-step-title">회차 시간 선택</span>
+                <span class="nb-break-note">12:00–13:00 점심 정비</span>
+              </div>
+
+              <div class="nb-time-grid" id="nbTimeGrid">
+                <!-- script.js에서 선택한 품목(50분 7회차 / 25분 14회차)에 맞춰 깔끔하게 렌더링 -->
+              </div>
+
+              <div class="nb-footer">
+                <div class="nb-selection-text" id="nbSelectionText">
+                  <strong>10.16(토) 10:00</strong> · 원목 스툴
+                </div>
+                <button type="button" class="nb-submit-btn" id="nbSubmitBtn">
+                  <span class="n-icon">N</span> 네이버 예약 오픈 알림받기
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
