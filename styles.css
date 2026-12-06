@@ -137,14 +137,14 @@ body {
 }
 
 /* ==========================================================================
-   포스터 우측 상단 빈 공간 — 별 모양 메타버스 입장 버튼 (Pretendard 적용)
+   포스터 우측 상단 빈 공간 — 미니멀 단일 별 모양 메타버스 버튼 (Pretendard)
    ========================================================================== */
 .poster-star-link {
   position: absolute;
-  top: 2.35%;
-  right: 4.3%;
-  width: 20.6%;
-  aspect-ratio: 224 / 212;
+  top: 2.8%;
+  right: 5.0%;
+  width: 15.8%;
+  aspect-ratio: 200 / 192;
   container-type: inline-size;
   z-index: 20;
   display: flex;
@@ -152,13 +152,13 @@ body {
   justify-content: center;
   text-decoration: none;
   transform: rotate(6deg);
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
-  filter: drop-shadow(0 6px 14px rgba(25, 31, 40, 0.10));
+  transition: transform 0.2s ease, filter 0.2s ease;
+  filter: drop-shadow(0 3px 6px rgba(25, 31, 40, 0.08));
 }
 
 .poster-star-link:hover {
-  transform: rotate(0deg) scale(1.07);
-  filter: drop-shadow(0 10px 22px rgba(201, 93, 73, 0.24));
+  transform: rotate(0deg) scale(1.05);
+  filter: drop-shadow(0 5px 12px rgba(25, 31, 40, 0.14));
 }
 
 .poster-star-link:active {
@@ -176,16 +176,17 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.star-mini-sparkle {
-  transform-origin: 192px 34px;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+.star-main-body {
+  fill: #FAFAE0;
+  stroke: #231F20;
+  stroke-width: 1.5;
+  transition: fill 0.18s ease;
 }
 
-.poster-star-link:hover .star-mini-sparkle {
-  transform: rotate(22deg) scale(1.18);
+.poster-star-link:hover .star-main-body {
+  fill: #C95D49;
 }
 
 .star-link-label {
@@ -195,50 +196,35 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.2cqw;
+  gap: 1.6cqw;
   text-align: center;
-  /* 5각 별 중심 무게중심(y≈54%)에 정확히 정렬 */
-  transform: translate(-1.5%, 6.5%);
+  transform: translateY(5%);
   font-family: var(--font-tight);
-}
-
-.star-kicker {
-  font-family: var(--font-tight);
-  font-size: 6.6cqw;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  color: var(--poster-brick);
-  line-height: 1;
 }
 
 .star-main-txt {
   font-family: var(--font-tight);
-  font-size: 10.6cqw;
-  font-weight: 900;
-  letter-spacing: -0.06em;
+  font-size: 12.2cqw;
+  font-weight: 800;
+  letter-spacing: -0.055em;
   color: #191F28;
   line-height: 1.05;
+  transition: color 0.18s ease;
 }
 
-.star-cta-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--poster-terracotta);
-  color: #FCFBF7;
-  border: 1.2px solid #1E1916;
-  border-radius: 999px;
-  padding: 2.1cqw 5.6cqw 1.9cqw;
+.star-sub-txt {
   font-family: var(--font-tight);
-  font-size: 7.2cqw;
-  font-weight: 800;
+  font-size: 8.6cqw;
+  font-weight: 600;
   letter-spacing: -0.045em;
-  line-height: 1;
-  transition: background 0.18s ease;
+  color: var(--poster-brick);
+  line-height: 1.05;
+  transition: color 0.18s ease;
 }
 
-.poster-star-link:hover .star-cta-pill {
-  background: var(--poster-blue);
+.poster-star-link:hover .star-main-txt,
+.poster-star-link:hover .star-sub-txt {
+  color: #FCFBF7;
 }
 
 /* ==========================================================================
